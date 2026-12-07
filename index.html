@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LUMI — Thiết bị Gia sư AI Toán • Lý • Hóa THPT</title>
+  <link rel="icon" type="image/png" href="assets/lumi-logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- THANH ĐIỀU HƯỚNG (PHONG CÁCH TINGGG.APP) -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#" class="brand">
+        <img src="assets/lumi-logo.png" alt="LUMI Logo" />
+        <div>
+          <span class="brand-title">LUMI</span>
+          <span class="brand-sub">MATH • PHYSICS • CHEMISTRY</span>
+        </div>
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="#tinh-nang">Tính năng</a></li>
+        <li><a href="#nap-firmware">Nạp Firmware</a></li>
+        <li><a href="#ket-noi-mcp">Kết nối MCP</a></li>
+        <li><a href="#admin-panel">Quản trị Admin</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <a href="#admin-panel" class="btn btn-ghost">Đăng nhập Admin</a>
+        <a href="#nap-firmware" class="btn btn-yellow">Trải nghiệm ngay</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO SECTION -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <div class="pill-badge">
+          <span class="pill-dot"></span>
+          Thiết bị Gia sư AI để bàn • Chuẩn THPT GDPT 2018
+        </div>
+
+        <h1>
+          Nhỏ gọn trên bàn học,<br />
+          <span class="hl-yellow">giỏi đều Toán • Lý • Hóa.</span>
+        </h1>
+
+        <p class="hero-desc">
+          Thiết bị phần cứng Gia sư AI tiếng Việt theo phương pháp gợi mở Socrates. Hiển thị và phát âm chuẩn xác công thức Toán - Lý - Hóa trên màn hình 1.54&Prime;, kết hợp kho đề cương Vector RAG riêng, phát nhạc giải lao YouTube và đồng hồ thời tiết bàn học.
+        </p>
+
+        <div class="hero-cta">
+          <a href="#nap-firmware" class="btn btn-navy">⚡ Nạp Firmware qua cổng COM</a>
+          <a href="#ket-noi-mcp" class="btn btn-outline">🔗 Gắn Link MCP (1 chạm)</a>
+        </div>
+
+        <div class="promo-strip">
+          <span class="promo-tag">MỚI</span>
+          <span>Phiên bản thương mại <strong>LUMI OS v2.0</strong> nạp trực tiếp trên trình duyệt Chrome / Edge →</span>
+        </div>
+
+        <div class="hero-checks">
+          <span>Gọi giọng nói tự nhiên, gợi mở tư duy</span>
+          <span>Viết &amp; đọc chuẩn công thức Toán • Lý • Hóa</span>
+          <span>Lưu lộ trình học cá nhân hóa Supabase</span>
+          <span>Nạp Firmware cổng COM &amp; quản trị Web</span>
+        </div>
+      </div>
+
+      <!-- MÔ HÌNH THIẾT BỊ LUMI TRỰC QUAN -->
+      <div class="showcase-card">
+        <div class="device-shell">
+          <div class="device-bezel">
+            <div class="lumi-lcd" id="heroLcd">
+              <div class="lcd-topbar">
+                <span>📶 LUMI • Đang giảng</span>
+                <span>🔋 98%</span>
+              </div>
+              <div class="lcd-body" id="heroLcdBody">
+                <div style="color:#6ee7b7;font-size:0.78rem;margin-bottom:4px;">▶ Học sinh: Giải PT bậc hai &amp; phản ứng Na với nước?</div>
+                <div><strong>★ LUMI giảng:</strong></div>
+                <div class="lcd-formula">Δ = b² - 4ac → x = (-b ± √Δ) / 2a</div>
+                <div class="lcd-formula">2Na + 2H2O → 2NaOH + H2↑</div>
+                <div style="font-size:0.75rem;color:#cbd5e1;">Em hãy thử tính Δ khi a=1, b=-5, c=6 nhé!</div>
+              </div>
+            </div>
+          </div>
+          <div class="speaker-grille">
+            <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+            <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+          </div>
+        </div>
+
+        <div class="screen-tabs">
+          <button class="screen-tab active" onclick="switchHeroScreen('tutor', this)">Bảng giảng Gia sư</button>
+          <button class="screen-tab" onclick="switchHeroScreen('clock', this)">Đồng hồ Bàn học</button>
+        </div>
+
+        <div class="floating-chip">
+          <img src="assets/lumi-logo.png" alt="LUMI" style="width:32px;height:32px;border-radius:8px;" />
+          <div>
+            <strong style="color:#08142c;display:block;">LUMI Tutor OS</strong>
+            <span style="color:#64748b;">ESP32-S3 • 16MB Flash</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TÍNH NĂNG GIA SƯ & CHUẨN HÓA CÔNG THỨC -->
+  <section class="section" id="tinh-nang">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-tag">Công nghệ Sư phạm cốt lõi</div>
+        <h2>Thiết kế riêng cho học sinh THPT, không phải Chatbot thông thường.</h2>
+        <p style="color:var(--text-muted);">Đồng bộ hoàn hảo giữa giọng đọc tiếng Việt tự nhiên qua loa và ký hiệu công thức sách giáo khoa trên màn hình LCD.</p>
+      </div>
+
+      <div class="cards-3">
+        <div class="card">
+          <h3>📐 Toán học &amp; Giải tích</h3>
+          <p style="color:var(--text-muted);font-size:0.92rem;">Tự động trình bày mũ, căn thức, biệt thức và hệ thức lượng giác rõ nét, tự lăn trang theo tốc độ đọc của mắt.</p>
+          <div class="formula-demo">Δ = b² - 4ac &nbsp;|&nbsp; √(x² + 1) ≥ 1</div>
+        </div>
+
+        <div class="card">
+          <h3>⚡ Vật lí Đại cương &amp; Hạt nhân</h3>
+          <p style="color:var(--text-muted);font-size:0.92rem;">Phát âm chuẩn các đại lượng Hy Lạp (ô-mê-ga, an-pha, lam-đa, điện trở ôm) và hiển thị đúng ký hiệu vật lí.</p>
+          <div class="formula-demo">ω = 2πf &nbsp;|&nbsp; Z = √(R² + ZL²) = 50 Ω</div>
+        </div>
+
+        <div class="card">
+          <h3>🧪 Hóa học Vô cơ &amp; Hữu cơ</h3>
+          <p style="color:var(--text-muted);font-size:0.92rem;">Bộ giải mã IUPAC trên chip chống đọc nhầm tên nguyên tố và hiển thị đầy đủ chiều phản ứng, kết tủa, bay hơi.</p>
+          <div class="formula-demo">BaCl2 + H2SO4 → BaSO4↓ + 2HCl</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TRẠM NẠP FIRMWARE QUA CỔNG COM (WEBSERIAL) -->
+  <section class="section" id="nap-firmware" style="background:#ebe8e0;">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-tag">WebSerial Flasher • Không cần cài đặt</div>
+        <h2>Nạp Firmware LUMI trực tiếp trên Web qua cổng COM.</h2>
+        <p style="color:var(--text-muted);">Cắm cáp USB từ mạch ESP32-S3 vào máy tính (trình duyệt Chrome hoặc Edge), chọn cổng COM và bấm nạp chỉ trong 1 cú nhấp chuột.</p>
+      </div>
+
+      <div class="panel-grid">
+        <div class="card">
+          <div class="form-group">
+            <label>1. Chọn phiên bản phần cứng LUMI</label>
+            <select id="fwBoard">
+              <option value="lumi-s3-154">LUMI Standard — ESP32-S3 Màn hình 1.54" ST7789 (16MB Flash)</option>
+              <option value="lumi-s3-oled">LUMI Mini — ESP32-S3 Màn hình 0.96" OLED</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label>2. Tốc độ truyền cổng COM (Baudrate)</label>
+            <select id="fwBaud">
+              <option value="115200" selected>115200 bps — Ổn định cao, chống nhiễu dây cáp (Khuyên dùng)</option>
+              <option value="460800">460800 bps — Tốc độ nhanh (Cáp ngắn chất lượng cao)</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label>3. Nguồn gói Firmware</label>
+            <select id="fwSource" onchange="toggleCustomBin()">
+              <option value="cloud">Tải tự động gói LUMI OS v2.0 từ kho Web (firmware/)</option>
+              <option value="local">Tự chọn file .bin từ máy tính (nạp ở địa chỉ 0x20000)</option>
+            </select>
+          </div>
+
+          <div class="form-group" id="customBinGroup" style="display:none;">
+            <label>Chọn file ứng dụng (.bin)</label>
+            <input type="file" id="customBinFile" accept=".bin" class="input" />
+          </div>
+
+          <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:18px;">
+            <button class="btn btn-navy" id="btnFlash" onclick="startWebSerialFlash()">🔌 Chọn cổng COM &amp; Nạp Firmware</button>
+            <button class="btn btn-outline" onclick="startSerialMonitor()">🖥️ Xem Log cổng COM</button>
+          </div>
+
+          <div class="progress-wrap">
+            <div class="progress-bar" id="flashProgress"></div>
+          </div>
+          <div style="display:flex;justify-content:space-between;font-size:0.82rem;color:var(--text-muted);">
+            <span id="flashStatusText">Trạng thái: Chưa kết nối cổng COM</span>
+            <span id="flashPercentText">0%</span>
+          </div>
+        </div>
+
+        <div class="card" style="background:#0c1424;color:#e2e8f0;">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+            <strong style="color:#facc15;">📟 Cửa sổ Nhật ký Cổng COM (Serial Console)</strong>
+            <button class="btn btn-ghost" style="color:#94a3b8;font-size:0.8rem;padding:4px 10px;" onclick="clearTerm()">Xóa log</button>
+          </div>
+          <div class="terminal" id="serialTerminal">[LUMI WebFlasher] Sẵn sàng. Hãy cắm cáp USB ESP32-S3 và bấm "Chọn cổng COM &amp; Nạp Firmware"...
+</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GẮN MCP CHỈ BẰNG GỬI LINK -->
+  <section class="section" id="ket-noi-mcp">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-tag">Kích hoạt Trí tuệ Gia sư đám mây</div>
+        <h2>Nạp gói kỹ năng MCP chỉ bằng thao tác gửi Link.</h2>
+        <p style="color:var(--text-muted);">Không cần thuê máy chủ hay gõ lệnh. Chỉ cần dán đường dẫn MCP Endpoint của thiết bị vào ô bên dưới để gắn ngay kho học liệu THPT và tiện ích giải trí.</p>
+      </div>
+
+      <div class="panel-grid">
+        <div class="card">
+          <div class="form-group">
+            <label>Đường dẫn MCP Endpoint (WebSocket wss://...)</label>
+            <input type="text" id="mcpUrlInput" class="input" placeholder="wss://api.xiaozhi.me/mcp/?token=..." />
+          </div>
+
+          <div style="display:grid;grid-template-columns:1.3fr 0.7fr;gap:12px;">
+            <div class="form-group">
+              <label>Tên thiết bị / Học sinh</label>
+              <input type="text" id="mcpDeviceName" class="input" value="Bàn học LUMI - Thái Nguyên" />
+            </div>
+            <div class="form-group">
+              <label>Khối lớp lộ trình</label>
+              <select id="mcpGrade">
+                <option value="12" selected>Lớp 12 • Ôn THPT</option>
+                <option value="11">Lớp 11</option>
+                <option value="10">Lớp 10</option>
+              </select>
+            </div>
+          </div>
+
+          <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:8px;">
+            <button class="btn btn-yellow" onclick="connectMcpLink()">🚀 Gửi Link &amp; Kích hoạt MCP ngay</button>
+            <button class="btn btn-outline" onclick="copyLumiPrompt()">📋 Copy System Prompt chuẩn LUMI</button>
+          </div>
+
+          <div id="mcpResultMsg" style="margin-top:14px;font-size:0.9rem;font-weight:600;"></div>
+        </div>
+
+        <div class="card">
+          <h3>Gói Kỹ năng MCP tích hợp sẵn trên LUMI Cloud</h3>
+          <div class="skill-list">
+            <label class="skill-item"><span>📚 Gia sư Toán • Lý • Hóa THPT (Supabase Vector RAG)</span><input type="checkbox" checked /></label>
+            <label class="skill-item"><span>🧭 Theo dõi lộ trình &amp; chấm điểm buổi học Socrates</span><input type="checkbox" checked /></label>
+            <label class="skill-item"><span>🎵 Phát nhạc giải lao ưu tiên YouTube + SoundCloud</span><input type="checkbox" checked /></label>
+            <label class="skill-item"><span>⚽ Kết quả Bóng đá trực tiếp (Live) &amp; Quốc tế</span><input type="checkbox" checked /></label>
+            <label class="skill-item"><span>📰 Điểm tin 5 đầu báo lớn &amp; Thời tiết thực tế</span><input type="checkbox" checked /></label>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BẢNG ĐIỀU KHIỂN ADMIN -->
+  <section class="section" id="admin-panel">
+    <div class="container">
+      <div class="admin-box">
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px;">
+          <div>
+            <div class="section-tag" style="color:var(--lumi-yellow);">LUMI Cloud Control Center</div>
+            <h2 style="font-size:1.85rem;">Bảng điều khiển Quản trị viên (Admin)</h2>
+          </div>
+          <div id="adminAuthBar" style="display:flex;gap:10px;align-items:center;">
+            <input type="password" id="adminKeyInput" class="input" placeholder="Nhập mã Admin..." style="width:210px;background:#0f2347;color:#fff;border-color:#1e3a5f;" />
+            <button class="btn btn-yellow" onclick="unlockAdmin()">Mở khóa Admin</button>
+          </div>
+        </div>
+
+        <div id="adminLockedNotice" style="margin-top:18px;color:#94a3b8;font-size:0.92rem;">
+          🔒 Vui lòng nhập mã bảo mật quản trị để quản lý Server LUMI, danh sách thiết bị MCP, kho đề cương THPT và Cookie YouTube.
+        </div>
+
+        <!-- NỘI DUNG ADMIN SAU KHI MỞ KHÓA -->
+        <div id="adminContent" style="display:none;">
+          <div class="kpi-grid">
+            <div class="kpi-card">
+              <div style="font-size:0.8rem;color:#94a3b8;">Trạng thái MCP Cloud</div>
+              <div class="kpi-val" id="kpiStatus">Đang kiểm tra...</div>
+            </div>
+            <div class="kpi-card">
+              <div style="font-size:0.8rem;color:#94a3b8;">Tổng lượt gọi Gia sư MCP</div>
+              <div class="kpi-val" id="kpiCalls">0</div>
+            </div>
+            <div class="kpi-card">
+              <div style="font-size:0.8rem;color:#94a3b8;">Bài hát trong Cache Nhạc</div>
+              <div class="kpi-val" id="kpiSongs">0</div>
+            </div>
+            <div class="kpi-card">
+              <div style="font-size:0.8rem;color:#94a3b8;">Thiết bị LUMI đang hoạt động</div>
+              <div class="kpi-val" id="kpiDevices">1</div>
+            </div>
+          </div>
+
+          <div class="panel-grid" style="margin-top:20px;">
+            <div style="background:rgba(255,255,255,0.04);padding:20px;border-radius:18px;border:1px solid rgba(255,255,255,0.1);">
+              <div style="display:flex;justify-content:space-between;align-items:center;">
+                <h3 style="color:#fff;font-size:1.05rem;">📡 Danh sách Thiết bị &amp; Cầu nối MCP</h3>
+                <button class="btn btn-ghost" style="color:#38bdf8;font-size:0.82rem;" onclick="refreshAdminData()">🔄 Làm mới</button>
+              </div>
+              <table class="admin-table">
+                <thead>
+                  <tr style="color:#94a3b8;">
+                    <th>Thiết bị</th>
+                    <th>Khối</th>
+                    <th>Trạng thái</th>
+                  </tr>
+                </thead>
+                <tbody id="adminDeviceRows">
+                  <tr><td>LUMI Master (Mạch chính THPT)</td><td>Lớp 12</td><td><span class="badge-online">Online</span></td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div style="background:rgba(255,255,255,0.04);padding:20px;border-radius:18px;border:1px solid rgba(255,255,255,0.1);">
+              <h3 style="color:#fff;font-size:1.05rem;margin-bottom:8px;">🎵 Cập nhật Cookie YouTube Music Engine</h3>
+              <p style="font-size:0.82rem;color:#94a3b8;margin-bottom:10px;">Dán nội dung Netscape <code>cookies.txt</code> xuất từ tab Ẩn danh để mở khóa ưu tiên phát nhạc YouTube trên Server LUMI.</p>
+              <textarea id="adminCookieText" rows="4" placeholder="# Netscape HTTP Cookie File..." style="background:#071022;color:#e2e8f0;border-color:#1e3a5f;font-size:0.82rem;margin-bottom:10px;"></textarea>
+              <div style="display:flex;gap:10px;align-items:center;">
+                <button class="btn btn-yellow" onclick="pushYoutubeCookie()">Lưu Cookie lên Server</button>
+                <a href="https://khoinghiep-t4nh.onrender.com/admin/cookie-ui" target="_blank" style="color:#38bdf8;font-size:0.83rem;">Mở trang Cookie gốc ↗</a>
+              </div>
+              <div id="cookieSaveMsg" style="margin-top:8px;font-size:0.83rem;"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <strong>LUMI — Hệ sinh thái Thiết bị Gia sư AI Toán • Lý • Hóa THPT</strong><br />
+      Dự án Sáng tạo Khởi nghiệp • Thái Nguyên, Việt Nam
+    </div>
+  </footer>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
