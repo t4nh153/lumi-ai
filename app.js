@@ -84,9 +84,13 @@ function uint8ToBinaryString(u8) {
   return parts.join("");
 }
 
-async function fetchBinAsBinaryString(url) {
-  const resp = await fetch(url);
-  if (!resp.ok) throw new Error(`Không tải được ${url} (HTTP ${resp.status})`);
+async function fetchBinAsBinaryString(filename) {
+  // Hỗ trợ cả cấu trúc phẳng (kéo thả trực tiếp lên GitHub Web) và thư mục firmware/
+  let resp = await fetch(filename);
+  if (!resp.ok) {
+    resp = await fetch(`firmware/${filename}`);
+  }
+  if (!resp.ok) throw new Error(`Không tải được ${filename} (HTTP ${resp.status}) — Hãy kéo thả đủ các file .bin lên GitHub!`);
   const buf = await resp.arrayBuffer();
   return uint8ToBinaryString(new Uint8Array(buf));
 }
@@ -143,13 +147,13 @@ window.startWebSerialFlash = async function () {
       const buf = await f.arrayBuffer();
       fileArray.push({ data: uint8ToBinaryString(new Uint8Array(buf)), address: 0x20000 });
     } else {
-      termLog("[3/4] Đang tải gói LUMI OS v2.0 từ kho Web (firmware/)...");
+      termLog("[3/4] Đang tải gói LUMI OS v2.0 từ kho Web...");
       const manifest = [
-        { path: "firmware/bootloader.bin", address: 0x0 },
-        { path: "firmware/partition-table.bin", address: 0x8000 },
-        { path: "firmware/ota_data_initial.bin", address: 0xd000 },
-        { path: "firmware/lumi_app.bin", address: 0x20000 },
-        { path: "firmware/generated_assets.bin", address: 0xd20000 }
+        { path: "bootloader.bin", address: 0x0 },
+        { path: "partition-table.bin", address: 0x8000 },
+        { path: "ota_data_initial.bin", address: 0xd000 },
+        { path: "lumi_app.bin", address: 0x20000 },
+        { path: "generated_assets.bin", address: 0xd20000 }
       ];
       for (const item of manifest) {
         termLog(`  -> Tải ${item.path} @ 0x${item.address.toString(16)}...`);
