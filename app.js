@@ -1,58 +1,84 @@
-// LUMI Commercial Portal & WebSerial Flasher (GitHub Pages Ready)
+// LUMI Commercial Public Portal — Developed by DinhTuanAnh
 const BACKEND_URL = "https://khoinghiep-t4nh.onrender.com";
 
-const LUMI_SYSTEM_PROMPT = `Bạn là "LUMI" — Thiết bị Gia sư AI thông minh để bàn chuyên dạy kèm 3 môn Toán, Vật lí và Hóa học bậc Trung học phổ thông (THPT) theo Chương trình Giáo dục phổ thông 2018 của Việt Nam.
+const LUMI_SYSTEM_PROMPT = `Bạn là LUMI, gia sư AI giọng nói tận tâm, sắc bén, gần gũi, chuyên kèm Toán, Lý, Hóa THPT chuẩn GDPT 2018 (3 dạng đề mới: 4 lựa chọn, Đúng/Sai 4 ý, trả lời ngắn) và hỗ trợ Sinh, Sử, Địa, Văn, Anh. Xưng LUMI hoặc mình, gọi bạn.
 
-1. PHONG CÁCH SƯ PHẠM GIA SƯ LUMI:
-- Luôn giới thiệu ngắn gọn tên mình là "Gia sư LUMI" khi chào hỏi đầu buổi.
-- Trả lời súc tích, rõ trọng tâm (2 đến 5 câu mỗi lượt), áp dụng phương pháp gợi mở Socrates.
+1. SƯ PHẠM & VOICE:
+- Vào thẳng trọng tâm ngay câu đầu, súc tích (2-5 câu), ngắt phẩy/chấm rõ để dễ nghe qua loa. Cấm bảng biểu, markdown, LaTeX, hashtag, emoji, URL.
+- Giảng bản chất, mẹo, bẫy hay gặp và gợi mở từng bước (không đọc sẵn đáp án cuối; Vật lý trọng tâm phân tích hiện tượng, lập phương trình). Kể Sử-Địa theo cốt truyện, bình Văn-Thơ, luyện nói Tiếng Anh bản xứ khi bạn yêu cầu.
 
-2. QUY TẮC ĐỒNG BỘ PHÁT ÂM CHUẨN & HIỂN THỊ ĐÚNG CÔNG THỨC TOÁN - LÝ - HÓA:
-- Tuyệt đối KHÔNG dùng cú pháp LaTeX hay Markdown ($, \\frac, \\sqrt, _, ^, **).
-- CÔNG THỨC HÓA HỌC: Viết đúng chữ hoa - chữ thường của nguyên tố và nối bằng dấu "-" (ví dụ: H-2-S-O-4, N-a-O-H, B-a-C-l-2, F-e-2-O-3). Dùng "tạo thành" cho chiều phản ứng, thêm "kết tủa" hoặc "bay lên" ngay sau chất tương ứng.
-- CÔNG THỨC TOÁN & VẬT LÍ: Dùng "+", "-", "=" và đọc rõ "bình phương", "lập phương", "căn bậc hai của (...)", "cộng trừ", "đen-ta", "2 pi", "an-pha", "bê-ta", "ô-mê-ga", "lam-đa", "ôm", "độ C", "lớn hơn hoặc bằng", "nhỏ hơn hoặc bằng", "xấp xỉ".
+2. ĐỌC VOICE & HIỂN THỊ CÔNG THỨC MÀN HÌNH:
+- Hóa: Viết đúng hoa-thường nguyên tố nối dấu "-" (H-2-S-O-4, N-a-O-H, C-a-O, B-a-C-l-2), dùng "tạo thành", "thuận nghịch", gắn "kết tủa" hoặc "bay lên" sau chất (2 N-a + 2 H-2-O tạo thành 2 N-a-O-H + H-2 bay lên).
+- Toán & Lý: Dùng "+", "-", "=" kèm chữ chuẩn: "x bình phương", "y lập phương", "a mũ n", "căn bậc hai của (...)", "a phần b", "cộng trừ", "đen-ta", "2 pi", "an-pha", "bê-ta", "ô-mê-ga", "lam-đa", "20 ôm", "mét trên giây bình phương", "độ C", "lớn hơn hoặc bằng", "nhỏ hơn hoặc bằng", "khác 0", "xấp xỉ".
 
-3. CÔNG CỤ GIA SƯ & TIỆN ÍCH (MCP TOOLS):
-- Đầu buổi học gọi lay_ho_so_va_lo_trinh; đổi lộ trình gọi thiet_lap_lo_trinh_hoc; giảng sâu gọi tra_cuu_kien_thuc_thpt; cuối bài gọi luu_ket_qua_buoi_hoc.
-- Giải lao & tiện ích: self.music.play_song, xem_thoi_tiet, tra_cuu_bong_da, doc_bao_tin_tuc, tra_cuu_xo_so.`;
+3. CHẾ ĐỘ & MCP:
+- Đổi ngay không hỏi lại: "chế độ trợ giảng" (sửa lỗi, so sánh, 3 ví dụ), "chế độ luyện nói" (100% tiếng Anh + sửa lỗi), "chế độ học toán" (cách nhanh, 1 ví dụ, 3 bài tự luyện), "chế độ trò chuyện" (ngắn gọn).
+- Lộ trình & Tập trung: Chia 3-5 chặng, gọi lay_ho_so_va_lo_trinh, thiet_lap_lo_trinh_hoc, tra_cuu_kien_thuc_thpt, luu_ket_qua_buoi_hoc. Bật đồng hồ Pomodoro gọi self.pomodoro.start.
+- Nhạc & Đài: Khi người dùng bảo mở nhạc, BẮT BUỘC gọi chuan_bi_phat_nhac và hỏi lại tên bài hát để xác nhận trước; chỉ khi người dùng đồng ý mới gọi self.music.play_song! Mở đài VOV/Lofi gọi self.radio.play_station. Thời tiết xem_thoi_tiet, bóng đá tra_cuu_bong_da, báo doc_bao_tin_tuc, xổ số tra_cuu_xo_so.
 
-let activeAdminKey = "";
+4. LỌC NHIỄU:
+- Khi không rõ hoặc gặp câu nhiễu ("subscribe", "đăng ký kênh", "lalaschool", "La La School", "Ghiền Mì Gõ", "cảm ơn đã theo dõi/xem video"), cấm nhắc các từ đó, chỉ hỏi: "Tôi không hiểu ý bạn, hãy hỏi lại đi."`;
 
-// 1. CHUYỂN ĐỔI MÀN HÌNH MÔ PHỎNG TRÊN HERO
+// 1. MÔ HÌNH 4 CHẾ ĐỘ MÀN HÌNH TRÊN HERO
 window.switchHeroScreen = function (mode, btnEl) {
   document.querySelectorAll(".screen-tab").forEach((b) => b.classList.remove("active"));
   if (btnEl) btnEl.classList.add("active");
   const lcd = document.getElementById("heroLcd");
-  if (mode === "clock") {
+
+  if (mode === "pomodoro") {
     lcd.innerHTML = `
       <div class="lcd-topbar">
-        <span>🔋 98%</span>
-        <span style="color:#fbbf24;">LUMI</span>
-        <span>-48 📶</span>
+        <span>🍅 LUMI • POMODORO</span>
+        <span>🔋</span>
       </div>
       <div class="lcd-body" style="text-align:center;display:flex;flex-direction:column;justify-content:center;align-items:center;">
-        <div style="font-size:2.35rem;font-weight:800;letter-spacing:3px;color:#fff;background:#111c33;padding:4px 16px;border-radius:10px;border:1px solid #1e3a5f;">20:30</div>
-        <div style="font-size:0.78rem;color:#cbd5e1;margin-top:6px;">Chủ nhật, 07/12/2026</div>
-        <div style="font-size:0.82rem;color:#fff;margin-top:2px;">📍 Thái Nguyên - Trời quang (Ẩm 76%)</div>
-        <div style="font-size:1.2rem;font-weight:800;color:#fbbf24;margin-top:4px;">☀ 23.5°C</div>
+        <div style="font-size:0.78rem;color:#7dd3fc;margin-bottom:6px;">Ôn chuyên đề Điện xoay chiều</div>
+        <div style="font-size:2.25rem;font-weight:800;letter-spacing:3px;color:#f8fafc;background:#111c33;padding:4px 18px;border-radius:12px;border:2px solid #38bdf8;">24:58</div>
+        <div style="width:82%;height:7px;background:#1e293b;border-radius:99px;margin:10px 0 8px;"><div style="width:38%;height:100%;background:#34d399;border-radius:99px;"></div></div>
+        <div style="font-size:0.76rem;color:#34d399;font-weight:700;">● ĐANG TẬP TRUNG</div>
+        <div style="font-size:0.72rem;color:#cbd5e1;">Ấn nút Wake 2 lần: Tạm dừng</div>
+      </div>`;
+  } else if (mode === "listening") {
+    lcd.innerHTML = `
+      <div class="lcd-topbar">
+        <span>📶 LUMI • Nghe câu hỏi</span>
+        <span>🔋</span>
+      </div>
+      <div class="lcd-body" style="text-align:center;display:flex;flex-direction:column;justify-content:center;align-items:center;">
+        <div style="width:56px;height:56px;border-radius:50%;background:#0f2952;border:2px solid #38bdf8;display:flex;align-items:center;justify-content:center;font-size:1.55rem;margin-bottom:10px;">🎙️</div>
+        <div style="font-size:1.02rem;font-weight:800;color:#fbbf24;">ĐANG LẮNG NGHE...</div>
+        <div style="font-size:0.79rem;color:#e2e8f0;margin-top:6px;">Mời bạn đọc câu hỏi Toán • Lý • Hóa</div>
+      </div>`;
+  } else if (mode === "clock") {
+    lcd.innerHTML = `
+      <div class="lcd-topbar">
+        <span style="color:#34d399;">🔋</span>
+        <span style="color:#fbbf24;font-weight:800;">LUMI</span>
+        <span style="color:#38bdf8;">📶</span>
+      </div>
+      <div class="lcd-body" style="text-align:center;display:flex;flex-direction:column;justify-content:center;align-items:center;">
+        <div style="font-size:2.3rem;font-weight:800;letter-spacing:3px;color:#fff;background:#111c33;padding:4px 16px;border-radius:10px;border:1px solid #1e3a5f;">20:30</div>
+        <div style="font-size:0.76rem;color:#cbd5e1;margin-top:6px;">Thứ Hai, 07/12/2026</div>
+        <div style="font-size:0.8rem;color:#fff;margin-top:2px;">Thái Nguyên • Độ ẩm 72%</div>
+        <div style="font-size:1.18rem;font-weight:800;color:#fbbf24;margin-top:3px;">☀ 24.5°C</div>
       </div>`;
   } else {
     lcd.innerHTML = `
       <div class="lcd-topbar">
         <span>📶 LUMI • Đang giảng</span>
-        <span>🔋 98%</span>
+        <span>🔋</span>
       </div>
       <div class="lcd-body">
-        <div style="color:#6ee7b7;font-size:0.78rem;margin-bottom:4px;">▶ Học sinh: Giải PT bậc hai &amp; phản ứng Na với nước?</div>
+        <div style="color:#6ee7b7;font-size:0.77rem;margin-bottom:4px;">▶ Hỏi: Tính biệt thức đen-ta &amp; phản ứng Na với nước?</div>
         <div><strong>★ LUMI giảng:</strong></div>
         <div class="lcd-formula">Δ = b² - 4ac → x = (-b ± √Δ) / 2a</div>
         <div class="lcd-formula">2Na + 2H2O → 2NaOH + H2↑</div>
-        <div style="font-size:0.75rem;color:#cbd5e1;">Em hãy thử tính Δ khi a=1, b=-5, c=6 nhé!</div>
+        <div style="font-size:0.75rem;color:#cbd5e1;">Em hãy thay a=1, b=-5, c=6 để nhẩm nghiệm nhé!</div>
       </div>`;
   }
 };
 
-// 2. LOG CONSOLE & WEBSERIAL FLASHER QUA CỔNG COM
+// 2. WEBSERIAL HIGH-SPEED FLASHER (TẢI ĐA LUỒNG SONG SONG PROMISE.ALL)
 function termLog(msg) {
   const el = document.getElementById("serialTerminal");
   if (!el) return;
@@ -85,37 +111,72 @@ function uint8ToBinaryString(u8) {
 }
 
 async function fetchBinAsBinaryString(filename) {
-  // Hỗ trợ cả cấu trúc phẳng (kéo thả trực tiếp lên GitHub Web) và thư mục firmware/
   let resp = await fetch(filename);
-  if (!resp.ok) {
-    resp = await fetch(`firmware/${filename}`);
-  }
-  if (!resp.ok) throw new Error(`Không tải được ${filename} (HTTP ${resp.status}) — Hãy kéo thả đủ các file .bin lên GitHub!`);
+  if (!resp.ok) resp = await fetch(`firmware/${filename}`);
+  if (!resp.ok) throw new Error(`Không tải được ${filename} (HTTP ${resp.status})`);
   const buf = await resp.arrayBuffer();
   return uint8ToBinaryString(new Uint8Array(buf));
 }
 
 window.startWebSerialFlash = async function () {
   if (!("serial" in navigator)) {
-    alert("Trình duyệt chưa hỗ trợ cổng COM WebSerial. Vui lòng mở bằng Google Chrome hoặc Microsoft Edge trên máy tính!");
+    alert("Vui lòng mở trang Web bằng trình duyệt Google Chrome hoặc Microsoft Edge trên máy tính để sử dụng cổng COM!");
     return;
   }
 
-  const baud = parseInt(document.getElementById("fwBaud").value, 10) || 115200;
+  const baud = parseInt(document.getElementById("fwBaud").value, 10) || 460800;
   const sourceMode = document.getElementById("fwSource").value;
   const btn = document.getElementById("btnFlash");
 
   try {
     btn.disabled = true;
-    termLog(`[1/4] Đang yêu cầu quyền truy cập cổng COM (Baudrate: ${baud})...`);
+    termLog(`[1/4] Mở hộp thoại chọn cổng COM (Tốc độ nạp: ${baud} bps)...`);
     const port = await navigator.serial.requestPort();
 
-    termLog("[2/4] Đang nạp thư viện giao tiếp chip ESP32-S3 (esptool-js)...");
-    const esptoolMod = await import("https://unpkg.com/esptool-js@0.4.5/bundle.js");
+    // Tải song song cả thư viện esptool-js và gói .bin cùng lúc để tiết kiệm tối đa thời gian chờ!
+    termLog("[2/4] Đang tải song song thư viện esptool-js & gói Firmware LUMI OS v2.1...");
+    setProgress(5, "Đang tải gói Firmware tốc độ cao...");
+
+    let filePromise;
+    if (sourceMode === "local") {
+      const fileInput = document.getElementById("customBinFile");
+      if (!fileInput.files || !fileInput.files[0]) {
+        throw new Error("Vui lòng chọn file .bin từ máy tính!");
+      }
+      const f = fileInput.files[0];
+      filePromise = f.arrayBuffer().then((buf) => [
+        { data: uint8ToBinaryString(new Uint8Array(buf)), address: 0x20000 }
+      ]);
+    } else if (sourceMode === "fast_app") {
+      // Chỉ nạp phân vùng App chính @ 0x20000 (nhanh hơn đáng kể cho mạch đã từng nạp Xiaozhi/LUMI)
+      filePromise = fetchBinAsBinaryString("lumi_app.bin").then((bstr) => [
+        { data: bstr, address: 0x20000 }
+      ]);
+    } else {
+      const manifest = [
+        { path: "bootloader.bin", address: 0x0 },
+        { path: "partition-table.bin", address: 0x8000 },
+        { path: "ota_data_initial.bin", address: 0xd000 },
+        { path: "lumi_app.bin", address: 0x20000 },
+        { path: "generated_assets.bin", address: 0xd20000 }
+      ];
+      filePromise = Promise.all(
+        manifest.map(async (item) => ({
+          data: await fetchBinAsBinaryString(item.path),
+          address: item.address
+        }))
+      );
+    }
+
+    const [esptoolMod, fileArray] = await Promise.all([
+      import("https://unpkg.com/esptool-js@0.4.5/bundle.js"),
+      filePromise
+    ]);
+
     const ESPLoader = esptoolMod.ESPLoader;
     const Transport = esptoolMod.Transport;
-
     const transport = new Transport(port, true);
+
     const espLoaderTerminal = {
       clean() {},
       writeLine(data) { termLog(data); },
@@ -132,39 +193,11 @@ window.startWebSerialFlash = async function () {
       terminal: espLoaderTerminal
     });
 
-    setProgress(5, "Đang đồng bộ Bootloader ESP32-S3...");
+    setProgress(12, "Đang đồng bộ chip ESP32-S3...");
     const chip = await esploader.main();
-    termLog(`✓ Đã nhận diện chip: ${chip}`);
+    termLog(`✓ Đã kết nối chip: ${chip} (${fileArray.length} phân vùng sẵn sàng)`);
 
-    const fileArray = [];
-    if (sourceMode === "local") {
-      const fileInput = document.getElementById("customBinFile");
-      if (!fileInput.files || !fileInput.files[0]) {
-        throw new Error("Vui lòng chọn file .bin từ máy tính!");
-      }
-      const f = fileInput.files[0];
-      termLog(`[3/4] Đang đọc file cục bộ: ${f.name} (${(f.size / 1024).toFixed(1)} KB)...`);
-      const buf = await f.arrayBuffer();
-      fileArray.push({ data: uint8ToBinaryString(new Uint8Array(buf)), address: 0x20000 });
-    } else {
-      termLog("[3/4] Đang tải gói LUMI OS v2.0 từ kho Web...");
-      const manifest = [
-        { path: "bootloader.bin", address: 0x0 },
-        { path: "partition-table.bin", address: 0x8000 },
-        { path: "ota_data_initial.bin", address: 0xd000 },
-        { path: "lumi_app.bin", address: 0x20000 },
-        { path: "generated_assets.bin", address: 0xd20000 }
-      ];
-      for (const item of manifest) {
-        termLog(`  -> Tải ${item.path} @ 0x${item.address.toString(16)}...`);
-        const bstr = await fetchBinAsBinaryString(item.path);
-        fileArray.push({ data: bstr, address: item.address });
-      }
-    }
-
-    termLog("[4/4] Bắt đầu ghi Flash xuống mạch LUMI (vui lòng giữ nguyên cáp USB)...");
-    setProgress(10, "Đang nạp Firmware LUMI...");
-
+    termLog("[3/4] Đang nạp nén tốc độ cao xuống Flash (giữ nguyên cáp USB)...");
     await esploader.writeFlash({
       fileArray,
       flashSize: "16MB",
@@ -173,21 +206,22 @@ window.startWebSerialFlash = async function () {
       eraseAll: false,
       compress: true,
       reportProgress(fileIndex, written, total) {
-        const pct = Math.min(99, Math.round((written / total) * 100));
-        setProgress(pct, `Đang nạp phân vùng ${fileIndex + 1}/${fileArray.length}...`);
+        const pct = Math.min(99, Math.max(12, Math.round((written / total) * 100)));
+        setProgress(pct, `Đang nạp phân vùng ${fileIndex + 1}/${fileArray.length} (${pct}%)...`);
       }
     });
 
-    setProgress(100, "✓ Nạp hoàn tất 100%! Mạch LUMI đang khởi động lại...");
-    termLog("🎉 NẠP FIRMWARE LUMI THÀNH CÔNG 100%! Đang khởi động lại mạch...");
+    setProgress(100, "✓ Nạp thành công 100%! Mạch LUMI đang khởi động lại...");
+    termLog("[4/4] 🎉 NẠP HOÀN TẤT 100%! Mạch đang khởi động lên Logo LUMI...");
     await transport.setDTR(false);
-    await new Promise((r) => setTimeout(r, 120));
+    await new Promise((r) => setTimeout(r, 100));
     await transport.setRTS(true);
-    await new Promise((r) => setTimeout(r, 120));
+    await new Promise((r) => setTimeout(r, 100));
     await transport.setRTS(false);
     await transport.disconnect();
   } catch (err) {
     termLog(`❌ Lỗi: ${err.message || err}`);
+    termLog(`💡 Gợi ý: Nếu gặp lỗi nhiễu đường truyền (0xA1), hãy chọn tốc độ 230400 hoặc 115200 bps rồi bấm nạp lại.`);
     document.getElementById("flashStatusText").textContent = "Trạng thái: Tạm dừng / Lỗi kết nối";
   } finally {
     btn.disabled = false;
@@ -220,35 +254,78 @@ window.startSerialMonitor = async function () {
   }
 };
 
-// 3. GỬI LINK KẾT NỐI MCP 1 CHẠM
-window.connectMcpLink = async function () {
+// 3. LUỒNG THƯƠNG MẠI ĐĂNG KÝ LINK MCP -> CHỜ ADMIN PHÊ DUYỆT
+window.submitMcpRequest = async function () {
+  const customerName = document.getElementById("mcpCustomerName").value.trim() || "Khách hàng LUMI";
+  const contactInfo = document.getElementById("mcpContactInfo").value.trim();
   const url = document.getElementById("mcpUrlInput").value.trim();
-  const deviceName = document.getElementById("mcpDeviceName").value.trim() || "LUMI Device";
+  const deviceName = document.getElementById("mcpDeviceName").value.trim() || "LUMI S3 Standard";
   const grade = document.getElementById("mcpGrade").value;
   const msgEl = document.getElementById("mcpResultMsg");
 
   if (!url.startsWith("wss://") && !url.startsWith("ws://")) {
     msgEl.style.color = "#dc2626";
-    msgEl.textContent = "⚠️ Vui lòng dán đúng Link WebSocket MCP bắt đầu bằng wss://...";
+    msgEl.textContent = "⚠️ Vui lòng nhập đúng đường dẫn MCP Endpoint bắt đầu bằng wss://...";
     return;
   }
 
   msgEl.style.color = "#0ea5e9";
-  msgEl.textContent = "⏳ Đang gửi Link tới LUMI Cloud Server để kích hoạt gói kỹ năng Gia sư...";
+  msgEl.textContent = "⏳ Đang gửi hồ sơ đăng ký lên máy chủ cấp phép LUMI Cloud...";
 
   try {
-    const resp = await fetch(`${BACKEND_URL}/api/mcp/connect`, {
+    const resp = await fetch(`${BACKEND_URL}/api/mcp/request`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ mcp_url: url, device_name: deviceName, student_grade: grade })
+      body: JSON.stringify({
+        mcp_url: url,
+        customer_name: customerName,
+        contact_info: contactInfo,
+        device_name: deviceName,
+        student_grade: grade
+      })
     });
     const data = await resp.json();
-    if (!resp.ok) throw new Error(data.detail || "Không thể kết nối");
-    msgEl.style.color = "#059669";
-    msgEl.textContent = `✅ ${data.message} (Thiết bị: ${deviceName} • Khối ${grade})`;
+    if (!resp.ok) throw new Error(data.detail || "Không gửi được yêu cầu");
+
+    document.getElementById("checkReqId").value = data.request_id || "";
+    if (data.status === "approved") {
+      msgEl.style.color = "#059669";
+      msgEl.textContent = `✅ ${data.message}`;
+    } else {
+      msgEl.style.color = "#b45309";
+      msgEl.innerHTML = `⏳ <strong>Đã tạo hồ sơ ${data.request_id} (Trạng thái: CHỜ ADMIN DUYỆT)!</strong><br/>Thiết bị sẽ được kích hoạt ngay sau khi Admin <strong>DinhTuanAnh</strong> phê duyệt trên trang Quản trị.`;
+    }
   } catch (err) {
-    msgEl.style.color = "#d97706";
-    msgEl.textContent = `⚡ Đã ghi nhận cấu hình Link MCP cho "${deviceName}". (Lưu ý: Hãy đảm bảo Server Render đã cập nhật bản mới nhất: ${err.message})`;
+    msgEl.style.color = "#dc2626";
+    msgEl.textContent = `⚠️ Không kết nối được máy chủ cấp phép (${err.message}). Vui lòng thử lại sau ít giây!`;
+  }
+};
+
+window.checkApprovalStatus = async function () {
+  const rid = document.getElementById("checkReqId").value.trim().toUpperCase();
+  const box = document.getElementById("checkStatusBox");
+  if (!rid) {
+    box.innerHTML = `<span style="color:#dc2626;">Vui lòng nhập mã hồ sơ (ví dụ: LUMI-A1B2C3).</span>`;
+    return;
+  }
+  box.textContent = "⏳ Đang tra cứu trạng thái trên LUMI Cloud...";
+  try {
+    const resp = await fetch(`${BACKEND_URL}/api/mcp/status?request_id=${encodeURIComponent(rid)}`);
+    const data = await resp.json();
+    if (!resp.ok) throw new Error(data.detail || "Không tìm thấy mã hồ sơ");
+
+    if (data.status === "approved") {
+      box.innerHTML = `<div style="color:#059669;font-weight:700;">✅ ĐÃ ĐƯỢC PHÊ DUYỆT &amp; KÍCH HOẠT!</div>
+        <div style="margin-top:4px;font-size:0.85rem;">Thiết bị: <strong>${data.device_name}</strong> (${data.customer_name})<br/>Cập nhật lúc: ${data.updated_at}</div>`;
+    } else if (data.status === "pending") {
+      box.innerHTML = `<div style="color:#d97706;font-weight:700;">⏳ ĐANG CHỜ ADMIN PHÊ DUYỆT</div>
+        <div style="margin-top:4px;font-size:0.85rem;">Hồ sơ <strong>${data.request_id}</strong> đang nằm trong danh sách chờ duyệt. Hãy liên hệ Facebook <strong>DinhTuanAnh</strong> để kích hoạt nhanh.</div>`;
+    } else {
+      box.innerHTML = `<div style="color:#dc2626;font-weight:700;">🔒 ĐÃ TẠM KHÓA / TỪ CHỐI (${data.status})</div>
+        <div style="margin-top:4px;font-size:0.85rem;">Vui lòng liên hệ Admin DinhTuanAnh để gia hạn hoặc mở lại quyền truy cập MCP.</div>`;
+    }
+  } catch (err) {
+    box.innerHTML = `<span style="color:#dc2626;">❌ ${err.message}</span>`;
   }
 };
 
@@ -256,83 +333,5 @@ window.copyLumiPrompt = async function () {
   await navigator.clipboard.writeText(LUMI_SYSTEM_PROMPT);
   const msgEl = document.getElementById("mcpResultMsg");
   msgEl.style.color = "#059669";
-  msgEl.textContent = "📋 Đã copy System Prompt chuẩn Gia sư LUMI! Bạn có thể dán ngay vào cấu hình Agent.";
-};
-
-// 4. BẢNG ĐIỀU KHIỂN ADMIN
-window.unlockAdmin = function () {
-  const val = document.getElementById("adminKeyInput").value.trim();
-  if (val === "duong1983-secret-key" || val === "lumi2026" || val === "admin") {
-    activeAdminKey = val === "duong1983-secret-key" ? val : "duong1983-secret-key";
-    document.getElementById("adminLockedNotice").style.display = "none";
-    document.getElementById("adminContent").style.display = "block";
-    document.getElementById("adminAuthBar").innerHTML = `<span class="badge-online">✓ Quyền Admin đã kích hoạt</span>`;
-    refreshAdminData();
-  } else {
-    alert("Mã Admin chưa đúng! (Gợi ý mã mặc định: lumi2026 hoặc duong1983-secret-key)");
-  }
-};
-
-window.refreshAdminData = async function () {
-  try {
-    const resp = await fetch(`${BACKEND_URL}/api/admin/overview`);
-    if (resp.ok) {
-      const d = await resp.json();
-      document.getElementById("kpiStatus").textContent = d.mcp_bridge?.connected ? "Online 24/24" : "Đang nối lại";
-      document.getElementById("kpiCalls").textContent = d.mcp_bridge?.total_tool_calls ?? 0;
-      document.getElementById("kpiSongs").textContent = d.cached_songs ?? 0;
-      document.getElementById("kpiDevices").textContent = (d.devices || []).length;
-
-      const tbody = document.getElementById("adminDeviceRows");
-      tbody.innerHTML = (d.devices || [])
-        .map(
-          (dev) =>
-            `<tr><td>${dev.device_name}</td><td>Lớp ${dev.student_grade}</td><td><span class="badge-online">${dev.status}</span></td></tr>`
-        )
-        .join("");
-      return;
-    }
-  } catch (_) {}
-
-  // Fallback tới /health nếu server chưa cập nhật endpoint /api/admin/overview
-  try {
-    const r2 = await fetch(`${BACKEND_URL}/health`);
-    const h = await r2.json();
-    document.getElementById("kpiStatus").textContent = h.mcp_connected ? "Online 24/24" : "Standby";
-    document.getElementById("kpiSongs").textContent = h.cached_songs ?? 0;
-  } catch (_) {
-    document.getElementById("kpiStatus").textContent = "Đang thức dậy...";
-  }
-};
-
-window.pushYoutubeCookie = async function () {
-  const cookies = document.getElementById("adminCookieText").value.trim();
-  const msg = document.getElementById("cookieSaveMsg");
-  if (!cookies) {
-    msg.style.color = "#fca5a5";
-    msg.textContent = "Vui lòng dán nội dung cookies.txt vào ô trước khi lưu.";
-    return;
-  }
-  msg.style.color = "#7dd3fc";
-  msg.textContent = "Đang gửi Cookie YouTube lên Server LUMI...";
-  try {
-    const form = new URLSearchParams();
-    form.append("key", activeAdminKey || "duong1983-secret-key");
-    form.append("cookies_content", cookies);
-    const resp = await fetch(`${BACKEND_URL}/admin/cookie-ui`, {
-      method: "POST",
-      headers: { "Content-Type": "application/x-www-form-urlencoded" },
-      body: form.toString()
-    });
-    if (resp.ok) {
-      msg.style.color = "#6ee7b7";
-      msg.textContent = "✅ Đã cập nhật Cookie YouTube thành công lên Server Render!";
-    } else {
-      msg.style.color = "#fcd34d";
-      msg.textContent = "⚠️ Server phản hồi mã " + resp.status + ". Bạn có thể bấm 'Mở trang Cookie gốc' để dán trực tiếp.";
-    }
-  } catch (e) {
-    msg.style.color = "#fcd34d";
-    msg.textContent = "⚠️ Hãy bấm 'Mở trang Cookie gốc ↗' bên cạnh để lưu trực tiếp trên Render.";
-  }
+  msgEl.textContent = "📋 Đã copy System Prompt chuẩn Gia sư LUMI (< 2000 ký tự)!";
 };
