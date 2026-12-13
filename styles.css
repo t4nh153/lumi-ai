@@ -740,6 +740,216 @@ body {
   box-shadow: var(--shadow-strong);
 }
 
+/* TRÌNH XEM VỎ IN 3D TƯƠNG TÁC XOAY 360° */
+.case3d-shell {
+  background: #ffffff;
+  border: 1px solid var(--border-soft);
+  border-radius: 26px;
+  box-shadow: var(--shadow-soft);
+  overflow: hidden;
+}
+
+.case3d-topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 18px 24px;
+  border-bottom: 1px solid var(--border-soft);
+  background: #f9f8f4;
+}
+
+.case3d-meta {
+  display: block;
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+.case3d-grid {
+  display: grid;
+  grid-template-columns: 1.45fr 1fr;
+  min-height: 520px;
+}
+
+.case3d-stage {
+  position: relative;
+  background: radial-gradient(circle at 50% 42%, #f4f3ef 0%, #e7e4dc 100%);
+  min-height: 460px;
+  cursor: grab;
+  overflow: hidden;
+}
+
+.case3d-stage:active {
+  cursor: grabbing;
+}
+
+.case3d-stage canvas {
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+}
+
+.case3d-loading {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--lumi-navy);
+  background: rgba(244, 243, 239, 0.85);
+  z-index: 2;
+}
+
+.case3d-hint {
+  position: absolute;
+  left: 16px;
+  bottom: 14px;
+  font-size: 0.78rem;
+  color: #475569;
+  background: rgba(255, 255, 255, 0.78);
+  backdrop-filter: blur(6px);
+  padding: 5px 12px;
+  border-radius: 999px;
+  pointer-events: none;
+}
+
+.case3d-controls {
+  padding: 22px 24px;
+  border-left: 1px solid var(--border-soft);
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  background: #ffffff;
+}
+
+.case3d-specs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.case3d-spec-box {
+  background: #f8f7f3;
+  border: 1px solid var(--border-soft);
+  border-radius: 14px;
+  padding: 10px 12px;
+}
+
+.case3d-spec-box span {
+  display: block;
+  font-size: 0.74rem;
+  color: var(--text-muted);
+}
+
+.case3d-spec-box strong {
+  font-size: 0.88rem;
+  color: var(--lumi-navy);
+}
+
+.case3d-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.case3d-label {
+  font-size: 0.74rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  color: #64748b;
+}
+
+.case3d-btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.case3d-pill,
+.case3d-swatch {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 13px;
+  border-radius: 999px;
+  border: 1px solid #cbd5e1;
+  background: #ffffff;
+  color: #1e293b;
+  font-family: inherit;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.16s ease;
+}
+
+.case3d-pill:hover,
+.case3d-swatch:hover {
+  border-color: var(--lumi-navy);
+}
+
+.case3d-pill.active,
+.case3d-swatch.active {
+  background: var(--lumi-navy);
+  color: #ffffff;
+  border-color: var(--lumi-navy);
+}
+
+.case3d-swatch i {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 1px solid rgba(0, 0, 0, 0.2);
+  display: inline-block;
+}
+
+.case3d-range {
+  width: 100%;
+  accent-color: var(--lumi-navy);
+  cursor: pointer;
+}
+
+.case3d-toggles {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.case3d-check {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.84rem;
+  color: #334155;
+  cursor: pointer;
+}
+
+.case3d-check input {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--lumi-navy);
+}
+
+.case3d-downloads {
+  display: flex;
+  gap: 10px;
+  margin-top: auto;
+  padding-top: 6px;
+}
+
+.case3d-shell:fullscreen {
+  display: flex;
+  flex-direction: column;
+  border-radius: 0;
+}
+
+.case3d-shell:fullscreen .case3d-grid {
+  flex: 1;
+}
+
 .footer {
   padding: 36px 0;
   border-top: 1px solid var(--border-soft);
@@ -749,8 +959,15 @@ body {
 }
 
 @media (max-width: 960px) {
-  .hero-grid, .cards-3, .cards-2, .panel-grid, .gallery-grid, .steps-3, .spec-list, .stat-strip {
+  .hero-grid, .cards-3, .cards-2, .panel-grid, .gallery-grid, .steps-3, .spec-list, .stat-strip, .case3d-grid {
     grid-template-columns: 1fr;
+  }
+  .case3d-controls {
+    border-left: none;
+    border-top: 1px solid var(--border-soft);
+  }
+  .case3d-stage {
+    min-height: 360px;
   }
   .nav-links {
     display: none;

@@ -8,7 +8,15 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=4" />
+  <link rel="stylesheet" href="styles.css?v=5" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+      }
+    }
+  </script>
 </head>
 <body>
 
@@ -26,6 +34,7 @@
       <ul class="nav-links">
         <li><a href="#gioi-thieu">Giới thiệu</a></li>
         <li><a href="#tinh-nang">Tính năng</a></li>
+        <li><a href="#vo-in-3d">Vỏ in 3D</a></li>
         <li><a href="#thong-so">Phần cứng</a></li>
         <li><a href="#nap-firmware">Nạp Firmware</a></li>
         <li><a href="#kich-hoat-mcp">Kích hoạt MCP</a></li>
@@ -178,11 +187,11 @@
         <div class="card">
           <div class="illust-box">
             <div style="font-size:1.45rem;font-weight:800;color:#fbbf24;">Δ = b² - 4ac &nbsp;•&nbsp; ω = 2πf</div>
-            <div style="font-size:0.85rem;color:#7dd3fc;margin-top:6px;">BaCl2 + H2SO4 → BaSO4↓ + 2HCl</div>
+            <div style="font-size:0.85rem;color:#7dd3fc;margin-top:6px;">CH2 nối đôi CH, CH3 • BaSO4 kết tủa</div>
           </div>
           <h3>📐 Chuẩn hóa Toán • Lý • Hóa</h3>
-          <p style="color:var(--text-muted);font-size:0.9rem;margin-bottom:14px;">Bộ giải mã IUPAC &amp; ký hiệu toán học tích hợp ngay trong Firmware giúp loa đọc chuẩn từng nguyên tố mà màn hình vẫn hiển thị đúng sách giáo khoa.</p>
-          <div class="formula-demo">Bổ sung đủ 100% dấu Tiếng Việt có dấu</div>
+          <p style="color:var(--text-muted);font-size:0.9rem;margin-bottom:14px;">Tích hợp 4 bộ System Prompt chuyên sâu Toán–Lý–Hóa &amp; bộ chuyển đổi văn nói Hóa học giúp loa đọc nối đôi, nối ba, phản ứng tự nhiên như giáo viên Việt Nam.</p>
+          <div class="formula-demo">Phát âm Hóa học chuẩn giọng giáo viên Việt</div>
         </div>
 
         <div class="card">
@@ -233,6 +242,147 @@
           <h3>📰 Tiện ích Đời sống Đa nguồn</h3>
           <p style="color:var(--text-muted);font-size:0.9rem;margin-bottom:14px;">Cập nhật điểm tin từ 5 tờ báo lớn nhất Việt Nam, tỷ số bóng đá Châu Âu đang đá trực tiếp từng phút kèm cầu thủ ghi bàn và dự báo thời tiết.</p>
           <div class="formula-demo">Luôn trực tuyến 24/24 trên LUMI Cloud</div>
+        </div>
+
+        <div class="card">
+          <div class="illust-box">
+            <div style="font-size:1.35rem;font-weight:800;color:#fbbf24;">🎯 Đếm ngược Thi THPT</div>
+            <div style="font-size:0.8rem;color:#7dd3fc;margin-top:6px;">Nhắc số ngày còn lại + Lời động viên mỗi sáng</div>
+          </div>
+          <h3>📅 Đếm ngược Ngày thi THPT</h3>
+          <p style="color:var(--text-muted);font-size:0.9rem;margin-bottom:14px;">Mỗi buổi sáng hoặc khi hỏi, LUMI tính chính xác số ngày &amp; số tuần còn lại đến kỳ thi Tốt nghiệp THPT Quốc gia kèm câu truyền động lực mới mỗi ngày.</p>
+          <div class="formula-demo">Giữ lửa quyết tâm ôn thi mỗi ngày</div>
+        </div>
+
+        <div class="card">
+          <div class="illust-box">
+            <div style="font-size:1.15rem;font-weight:800;color:#38bdf8;">🌧️ Study With Me 25/5</div>
+            <div style="font-size:0.78rem;color:#cbd5e1;margin-top:6px;">Piano &amp; Tiếng Mưa • Lofi • Sóng não Alpha</div>
+          </div>
+          <h3>🎧 Nhạc Tập trung Study With Me</h3>
+          <p style="color:var(--text-muted);font-size:0.9rem;margin-bottom:14px;">Kết nối nhịp học 25 phút Pomodoro cùng 4 không gian âm thanh tập trung sâu (Piano mưa, Lofi Study, Mưa rừng, Sóng não Alpha) và gợi ý thư giãn 5 phút.</p>
+          <div class="formula-demo">Tích hợp sẵn 4 đài tập trung 24/7</div>
+        </div>
+
+        <div class="card">
+          <div class="illust-box">
+            <div style="font-size:1.35rem;font-weight:800;color:#f472b6;">⏰ 06:00 • Dậy ôn Hóa</div>
+            <div style="font-size:0.78rem;color:#fde68a;margin-top:6px;">5 kiểu chuông: Piano • Lofi • Êm dịu • Cổ điển</div>
+          </div>
+          <h3>⏰ Báo thức &amp; Cài đặt Chuông</h3>
+          <p style="color:var(--text-muted);font-size:0.9rem;margin-bottom:14px;">Đặt giờ báo thức, xem danh sách, hủy lịch và tùy chọn 5 kiểu nhạc chuông báo thức hoàn toàn bằng giọng nói, đồng bộ giờ Việt Nam chuẩn xác.</p>
+          <div class="formula-demo">Lưu lịch tự động &amp; kết hợp Pomodoro</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TRÌNH XEM VỎ IN 3D TƯƠNG TÁC XOAY 360° & TÁCH LỚP -->
+  <section class="section section-alt" id="vo-in-3d">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-tag">Mô hình CAD thực tế • Tương tác WebGL 360°</div>
+        <h2>Khám phá Vỏ in 3D LUMI — Xoay 360° &amp; Tách lớp bên trong.</h2>
+        <p style="color:var(--text-muted);">Đúng 2 file <code>.stl</code> dùng để in 3D nhựa PLA thực tế: kéo để xoay mọi góc 360°, cuộn để phóng to, kéo thanh <strong>Tách lớp</strong> để nhìn xuyên khoang loa, màn hình và lưới tổ ong tản nhiệt mặt sau.</p>
+      </div>
+
+      <div class="case3d-shell" id="case3dShell">
+        <div class="case3d-topbar">
+          <div>
+            <strong style="font-size:1.05rem;color:var(--lumi-navy);">🧊 Vỏ hộp LUMI ESP32-S3 (2 mảnh lắp ghép vít)</strong>
+            <span class="case3d-meta">103,8 &times; 36,0 &times; 89,0 mm • 2 chi tiết in (Vỏ trên 9 mm + Vỏ dưới 27 mm) • Nhựa PLA ~55g</span>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button type="button" class="case3d-pill active" id="btnAutoRotate">🔄 Tự xoay 360°</button>
+            <button type="button" class="case3d-pill" id="btnFullscreen3d">⛶ Mở toàn màn hình</button>
+          </div>
+        </div>
+
+        <div class="case3d-grid">
+          <!-- KHUNG CANVAS 3D -->
+          <div class="case3d-stage" id="case3dStage">
+            <div class="case3d-loading" id="case3dLoading">Đang tải mô hình 3D thật (vo-tren.stl &amp; vo-duoi.stl)...</div>
+            <div class="case3d-hint">Kéo chuột hoặc chạm tay để xoay 360° • Cuộn để phóng to/thu nhỏ</div>
+          </div>
+
+          <!-- BẢNG ĐIỀU KHIỂN GIỐNG TRÌNH XEM CAD CHUYÊN NGHIỆP -->
+          <div class="case3d-controls">
+            <div class="case3d-specs">
+              <div class="case3d-spec-box">
+                <span>Kích thước</span>
+                <strong>103,8 &times; 36 &times; 89 mm</strong>
+              </div>
+              <div class="case3d-spec-box">
+                <span>Chi tiết in</span>
+                <strong>2 mảnh (.STL)</strong>
+              </div>
+              <div class="case3d-spec-box">
+                <span>Vật liệu</span>
+                <strong>Nhựa PLA / PETG</strong>
+              </div>
+              <div class="case3d-spec-box">
+                <span>Tản nhiệt</span>
+                <strong>Lưới tổ ong sau</strong>
+              </div>
+            </div>
+
+            <div class="case3d-group">
+              <div class="case3d-label">GÓC NHÌN NHANH</div>
+              <div class="case3d-btn-row" id="viewPresetRow">
+                <button type="button" class="case3d-pill active" data-view="iso">3/4</button>
+                <button type="button" class="case3d-pill" data-view="front">Trước</button>
+                <button type="button" class="case3d-pill" data-view="back">Sau</button>
+                <button type="button" class="case3d-pill" data-view="left">Cạnh trái</button>
+                <button type="button" class="case3d-pill" data-view="top">Trên</button>
+                <button type="button" class="case3d-pill" data-view="inside">Bên trong</button>
+              </div>
+            </div>
+
+            <div class="case3d-group">
+              <div style="display:flex;justify-content:space-between;align-items:center;">
+                <span class="case3d-label">TÁCH LỚP (EXPLODED VIEW)</span>
+                <span id="explodeVal" style="font-size:0.78rem;font-weight:700;color:var(--lumi-navy);">Lắp sẵn (0%)</span>
+              </div>
+              <input type="range" id="explodeSlider" class="case3d-range" min="0" max="100" value="0" />
+            </div>
+
+            <div class="case3d-group">
+              <div class="case3d-label">PHỐI MÀU NHỰA IN 3D</div>
+              <div class="case3d-btn-row" id="colorPresetRow">
+                <button type="button" class="case3d-swatch active" data-front="#facc15" data-back="#0f2547">
+                  <i style="background:linear-gradient(135deg,#facc15 50%,#0f2547 50%)"></i> Vàng • Navy
+                </button>
+                <button type="button" class="case3d-swatch" data-front="#f8fafc" data-back="#1e293b">
+                  <i style="background:linear-gradient(135deg,#f8fafc 50%,#1e293b 50%)"></i> Trắng • Đen
+                </button>
+                <button type="button" class="case3d-swatch" data-front="#38bdf8" data-back="#334155">
+                  <i style="background:linear-gradient(135deg,#38bdf8 50%,#334155 50%)"></i> Cyan • Xám
+                </button>
+                <button type="button" class="case3d-swatch" data-front="#c2b89a" data-back="#ec4899">
+                  <i style="background:linear-gradient(135deg,#c2b89a 50%,#ec4899 50%)"></i> Kem • Hồng
+                </button>
+              </div>
+            </div>
+
+            <div class="case3d-group">
+              <div class="case3d-label">CHI TIẾT TRONG MÔ HÌNH</div>
+              <div class="case3d-toggles">
+                <label class="case3d-check">
+                  <input type="checkbox" id="toggleFront" checked />
+                  <span><strong>Vỏ trên</strong> (Mặt trước màn hình &amp; loa — 9 mm)</span>
+                </label>
+                <label class="case3d-check">
+                  <input type="checkbox" id="toggleBack" checked />
+                  <span><strong>Vỏ dưới</strong> (Thân sau lưới tổ ong &amp; cổng sạc — 27 mm)</span>
+                </label>
+              </div>
+            </div>
+
+            <div class="case3d-downloads">
+              <a href="models/vo-tren.stl" download="LUMI-vo-tren.stl" class="btn btn-yellow" style="flex:1;justify-content:center;padding:10px 14px;font-size:0.84rem;">⬇ Tải Vỏ trên (.STL)</a>
+              <a href="models/vo-duoi.stl" download="LUMI-vo-duoi.stl" class="btn btn-navy" style="flex:1;justify-content:center;padding:10px 14px;font-size:0.84rem;">⬇ Tải Vỏ dưới (.STL)</a>
+            </div>
+          </div>
         </div>
       </div>
     </div>
@@ -549,5 +699,6 @@ Mẹo nạp nhanh: Chọn "Nạp Nhanh Bản Cập Nhật" ở tốc độ 46080
   </footer>
 
   <script type="module" src="app.js?v=4"></script>
+  <script type="module" src="vo-3d-viewer.js?v=1"></script>
 </body>
 </html>
