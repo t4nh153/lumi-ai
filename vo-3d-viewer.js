@@ -120,9 +120,18 @@ if (stage) {
   }
 
   const loader = new STLLoader();
+  async function loadStlWithFallback(filename) {
+    for (const url of [filename, `models/${filename}`]) {
+      try {
+        return await loader.loadAsync(url);
+      } catch (_) {}
+    }
+    throw new Error(`404: Chưa thấy file ${filename} trên GitHub`);
+  }
+
   Promise.all([
-    loader.loadAsync("models/vo-tren.stl"),
-    loader.loadAsync("models/vo-duoi.stl"),
+    loadStlWithFallback("vo-tren.stl"),
+    loadStlWithFallback("vo-duoi.stl"),
   ])
     .then(([geoFront, geoBack]) => {
       alignGeometryXZ(geoFront);
