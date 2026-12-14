@@ -67,12 +67,12 @@
         </p>
 
         <div class="hero-cta">
-          <a href="#nap-firmware" class="btn btn-navy">⚡ Nạp Firmware LUMI OS v2.1</a>
+          <a href="#nap-firmware" class="btn btn-navy">⚡ Nạp Firmware LUMI OS v2.3</a>
           <a href="#kich-hoat-mcp" class="btn btn-outline">🔑 Đăng ký Kích hoạt MCP</a>
         </div>
 
         <div class="promo-strip">
-          <span class="promo-tag">MỚI v2.1</span>
+          <span class="promo-tag">MỚI v2.3</span>
           <span>Bổ sung <strong>Pomodoro nhấn đúp nút Wake</strong>, Đài <strong>VOV Trực tuyến</strong> &amp; Nạp nhanh tốc độ cao!</span>
         </div>
 
@@ -517,7 +517,7 @@
     <div class="container">
       <div class="section-header">
         <div class="section-tag">WebSerial High-Speed Flasher</div>
-        <h2>Nạp Firmware LUMI OS v2.2 trực tiếp qua cổng COM.</h2>
+        <h2>Nạp Firmware LUMI OS v2.3 trực tiếp qua cổng COM.</h2>
         <p style="color:var(--text-muted);">Hỗ trợ tải song song đa luồng và chế độ <strong>Nạp Nhanh Bản Cập Nhật</strong> giúp rút ngắn thời gian nạp chỉ còn khoảng 45–60 giây ở tốc độ cao.</p>
       </div>
 
@@ -526,8 +526,8 @@
           <div class="form-group">
             <label>1. Chế độ nạp gói Firmware</label>
             <select id="fwSource" onchange="toggleCustomBin()">
-              <option value="fast_app" selected>⚡ Nạp Nhanh Bản Cập Nhật v2.2 (Chỉ phân vùng App — Nhanh hơn 35%)</option>
-              <option value="cloud_full">📦 Nạp Đầy Đủ Toàn Bộ 5 Phân Vùng (Dành cho mạch trắng mới lắp)</option>
+              <option value="fast_app" selected>⚡ Nạp Nhanh Bản Cập Nhật v2.3 (Chỉ phân vùng App — Nhanh hơn 35%)</option>
+              <option value="cloud_full">📦 Nạp Đầy Đủ 5 Phân Vùng v2.3 (Mạch trắng / Cập nhật Wake Word "Hey LUMI")</option>
               <option value="local">📁 Tự chọn file .bin từ máy tính (Địa chỉ 0x20000)</option>
             </select>
           </div>
@@ -566,9 +566,39 @@
             <strong style="color:#facc15;">📟 Cửa sổ Nhật ký Cổng COM (Serial Console)</strong>
             <button class="btn btn-ghost" style="color:#94a3b8;font-size:0.8rem;padding:4px 10px;" onclick="clearTerm()">Xóa log</button>
           </div>
-          <div class="terminal" id="serialTerminal">[LUMI High-Speed Flasher] Sẵn sàng nạp LUMI OS v2.1.
-Mẹo nạp nhanh: Chọn "Nạp Nhanh Bản Cập Nhật" ở tốc độ 460800 hoặc 921600 bps (nếu báo lỗi 0xA1 do cáp dài thì hạ xuống 230400 / 115200 bps).
+          <div class="terminal" id="serialTerminal">[LUMI High-Speed Flasher] Sẵn sàng nạp LUMI OS v2.3.
+Mẹo chọn chế độ nạp:
+• Đã có Wake Word "Hey LUMI" -> chọn "Nạp Nhanh Bản Cập Nhật v2.3" (chỉ nạp App, ~45 giây).
+• Chưa có "Hey LUMI" hoặc mạch trắng mới lắp -> chọn "Nạp Đầy Đủ 5 Phân Vùng v2.3".
+(Nếu báo lỗi 0xA1 do cáp dài thì hạ tốc độ xuống 230400 / 115200 bps).
 </div>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top:20px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:12px;">
+          <strong style="font-size:1.05rem;">📋 Nhật ký Phiên bản Firmware (LUMI OS Changelog)</strong>
+          <span style="font-size:0.82rem;background:#e0f2fe;color:#0369a1;padding:3px 10px;border-radius:99px;font-weight:700;">Bản mới nhất: v2.3 (14/12/2026)</span>
+        </div>
+        <div style="display:grid;gap:10px;font-size:0.88rem;line-height:1.55;">
+          <div style="padding:10px 12px;border-left:4px solid #0284c7;background:#f8fafc;border-radius:6px;">
+            <strong>v2.3 — Chuẩn hóa triệt để hiển thị &amp; đọc công thức Toán – Lý – Hóa (GDPT 2018)</strong> <span style="color:#0284c7;font-weight:600;">[Chỉ cần Nạp Nhanh App]</span><br/>
+            • <strong>Hóa học (325 chất IUPAC):</strong> Loa đọc tên quốc tế chuẩn GDPT 2018 (<em>ethyl ethanoate, sodium hydroxide, palmitic acid...</em>), màn hình LCD tự đổi sang công thức phân tử (<code>CH3COOCH2CH3</code>, <code>NaOH</code>, <code>C15H31COOH</code>).<br/>
+            • <strong>Toán &amp; Vật lý (469 ký hiệu, hàm số &amp; đơn vị SI):</strong> Loa đọc lời tự nhiên, màn hình tự hiển thị chuẩn SGK (<code>f'(x)</code>, <code>∫f(x) dx</code>, <code>log_a(b)</code>, <code>cos²x</code>, <code>m/s²</code>, <code>J/(kg·K)</code>, <code>220 V</code>, <code>50 Hz</code>, <code>10 Ω</code>, <code>×10^-19</code>, <code>△ABC ⊥</code>). Kiểm chứng 100% glyph hiển thị sắc nét, không lỗi ô vuông.
+          </div>
+          <div style="padding:10px 12px;border-left:4px solid #10b981;background:#f8fafc;border-radius:6px;">
+            <strong>v2.2 — Khẩu lệnh đánh thức riêng "Hey LUMI" &amp; mở rộng hệ sinh thái MCP</strong> <span style="color:#059669;font-weight:600;">[Cần Nạp Đầy Đủ 5 Phân Vùng 1 lần]</span><br/>
+            • Đổi khẩu lệnh đánh thức từ mặc định sang <strong>"Hey LUMI"</strong> (MultiNet7 tùy chỉnh trong <code>generated_assets.bin</code>).<br/>
+            • Bổ sung 4 nhóm tiện ích học tập: Hướng nghiệp THPT, Trò chơi Ai là triệu phú, Lịch vạn niên Âm/Dương, Tra cứu Ngữ văn &amp; Tiếng Anh.
+          </div>
+          <div style="padding:10px 12px;border-left:4px solid #6366f1;background:#f8fafc;border-radius:6px;">
+            <strong>v2.1 — Báo thức phần cứng NVS, sửa múi giờ &amp; thương hiệu Wi-Fi LUMI</strong> <span style="color:#4f46e5;font-weight:600;">[Nạp Nhanh App]</span><br/>
+            • Tích hợp đồng hồ báo thức phần cứng lưu NVS (cài/xem/xóa bằng giọng nói, ấn nút Wake tắt chuông), sửa lỗi lệch +7 giờ, đổi tên Wi-Fi cấu hình thành <code>LUMI-XXXX</code>.
+          </div>
+          <div style="padding:10px 12px;border-left:4px solid #94a3b8;background:#f8fafc;border-radius:6px;">
+            <strong>v2.0 — Nền tảng Gia sư AI LUMI &amp; Pomodoro 25/5</strong> <span style="color:#64748b;font-weight:600;">[Nạp Đầy Đủ 5 Phân Vùng]</span><br/>
+            • Giao diện Dark Space Academic, font tiếng Việt 100% dấu, Pomodoro tập trung 25/5, đếm ngược ngày thi THPT, phát nhạc học tập &amp; đài VOV.
+          </div>
         </div>
       </div>
     </div>

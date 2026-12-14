@@ -134,7 +134,7 @@ window.startWebSerialFlash = async function () {
     const port = await navigator.serial.requestPort();
 
     // Tải song song cả thư viện esptool-js và gói .bin cùng lúc để tiết kiệm tối đa thời gian chờ!
-    termLog("[2/4] Đang tải song song thư viện esptool-js & gói Firmware LUMI OS v2.1...");
+    termLog("[2/4] Đang tải song song thư viện esptool-js & gói Firmware LUMI OS v2.3...");
     setProgress(5, "Đang tải gói Firmware tốc độ cao...");
 
     let filePromise;
