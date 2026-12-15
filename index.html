@@ -485,26 +485,80 @@
         </div>
       </div>
 
-      <!-- SƠ ĐỒ ĐẤU NỐI & KIẾN TRÚC PHẦN CỨNG -->
-      <div class="section-header" style="margin-bottom:22px;">
-        <div class="section-tag">Tài liệu Kỹ thuật Phần cứng</div>
-        <h2 style="font-size:1.75rem;">Sơ đồ đấu nối mạch &amp; Kiến trúc hệ thống LUMI.</h2>
+      <!-- MÔ HÌNH ĐẤU NỐI PHẦN CỨNG 3D TƯƠNG TÁC (THAY THẾ SƠ ĐỒ TĨNH) -->
+      <div class="section-header" id="dau-noi-3d" style="margin-bottom:22px;">
+        <div class="section-tag">Mô hình Đấu nối Phần cứng 3D Tương tác</div>
+        <h2 style="font-size:1.75rem;">Sơ đồ mạch 3D trực quan — Phóng to từng chân GPIO &amp; Chọn nguồn Pin / USB.</h2>
+        <p style="color:var(--text-muted);">Kéo chuột trái để xoay 360°, <strong>cuộn chuột để phóng to cực sát</strong> vào từng chân, kéo chuột phải để di chuyển ngang, và bấm/rê vào từng sợi dây để xem chính xác chân đấu nối.</p>
       </div>
 
-      <div class="panel-grid">
-        <div class="diagram-box">
-          <img src="lumi-wiring.png" alt="Sơ đồ đấu nối phần cứng LUMI ESP32-S3" />
-          <p style="font-size:0.86rem;color:var(--text-muted);margin-top:12px;"><strong>Hình 1.</strong> Sơ đồ đấu nối chi tiết các khối linh kiện (ESP32-S3 N16R8, Mic INMP441, MAX98357A, TFT 1.54&Prime; ST7789, phím Wake/Vol và Pin/USB-C).</p>
+      <div class="wiring3d-shell">
+        <div class="wiring3d-toolbar">
+          <div class="wiring3d-bar-group">
+            <span class="wiring3d-bar-label">⚡ Tùy chọn nguồn:</span>
+            <button type="button" class="wiring3d-btn active" data-power-mode="battery" onclick="setWiringPowerMode('battery', this)">🔋 Có Pin (Li-ion + TP4056 + Boost 5V)</button>
+            <button type="button" class="wiring3d-btn" data-power-mode="usb" onclick="setWiringPowerMode('usb', this)">🔌 Không Pin (USB-C 5V trực tiếp)</button>
+          </div>
+          <div class="wiring3d-bar-group">
+            <span class="wiring3d-bar-label">🎯 Lọc khối:</span>
+            <button type="button" class="wiring3d-chip active" data-wiring-focus="all" onclick="setWiringFocus('all', this)">Tất cả</button>
+            <button type="button" class="wiring3d-chip" data-wiring-focus="tft" onclick="setWiringFocus('tft', this)">Màn hình TFT</button>
+            <button type="button" class="wiring3d-chip" data-wiring-focus="mic" onclick="setWiringFocus('mic', this)">Micro INMP441</button>
+            <button type="button" class="wiring3d-chip" data-wiring-focus="amp" onclick="setWiringFocus('amp', this)">Amply + Loa</button>
+            <button type="button" class="wiring3d-chip" data-wiring-focus="btn" onclick="setWiringFocus('btn', this)">3 Phím bấm</button>
+            <button type="button" class="wiring3d-chip" data-wiring-focus="power" onclick="setWiringFocus('power', this)">Nguồn / Pin</button>
+          </div>
         </div>
 
-        <div class="diagram-box" style="display:flex;flex-direction:column;justify-content:space-between;">
-          <img src="lumi-block-diagram.png" alt="Sơ đồ nguyên lý luồng tín hiệu LUMI Edge-Cloud" />
-          <div style="margin-top:14px;">
-            <p style="font-size:0.86rem;color:var(--text-muted);margin-bottom:10px;"><strong>Hình 2.</strong> Kiến trúc xử lý lai Biên – Đám mây (Edge–Cloud): Mạch ESP32-S3 nén luồng Opus thời gian thực, kết nối WebSocket với cụm ASR → LLM → TTS và Supabase Vector RAG.</p>
-            <div style="display:flex;flex-wrap:wrap;gap:8px;">
-              <span class="promo-tag" style="padding:5px 12px;">Audio In: 16 kHz I2S</span>
-              <span class="promo-tag" style="padding:5px 12px;">Audio Out: 24 kHz Class-D</span>
-              <span class="promo-tag" style="padding:5px 12px;">Total BOM: ~440.000đ</span>
+        <div class="wiring3d-mode-hint" id="wiring3dModeHint">
+          Chế độ Có Pin (Di động): Pin Li-ion 3.7V → Mạch sạc TP4056 → Công tắc ON/OFF → Boost 5V → cấp 5V cho ESP32-S3 &amp; MAX98357A.
+        </div>
+
+        <div class="wiring3d-stage-wrap">
+          <div id="wiring3dStage" class="wiring3d-stage"></div>
+
+          <div class="wiring3d-float-tools">
+            <button type="button" class="wiring3d-icon-btn" title="Phóng to" onclick="zoomWiring3D(0.76)">➕ Phóng to</button>
+            <button type="button" class="wiring3d-icon-btn" title="Thu nhỏ" onclick="zoomWiring3D(1.3)">➖ Thu nhỏ</button>
+            <button type="button" class="wiring3d-icon-btn" title="Nhìn thẳng từ trên xuống" onclick="setWiringTopView()">⬇️ Nhìn từ trên</button>
+            <button type="button" class="wiring3d-icon-btn active" onclick="toggleWiringPinLabels(this)">🏷️ Ẩn nhãn chân GPIO</button>
+            <button type="button" class="wiring3d-icon-btn" onclick="resetWiring3D()">↺ Reset góc</button>
+          </div>
+
+          <div class="wiring3d-inspector" id="wiring3dInspector">
+            <strong>💡 Mẹo soi dây &amp; chân:</strong>
+            <span>Rê chuột hoặc chạm vào bất kỳ sợi dây hay linh kiện nào trên mô hình 3D để hiện chi tiết chân đấu nối.</span>
+          </div>
+        </div>
+
+        <div class="wiring3d-bottom-grid">
+          <div class="wiring3d-table-card">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;gap:8px;flex-wrap:wrap;">
+              <strong>📋 Bảng tra cứu dây đấu nối (Tự lọc theo tùy chọn Pin &amp; Khối)</strong>
+              <span style="font-size:0.78rem;color:var(--text-muted);">Chuẩn firmware LUMI OS v2.3</span>
+            </div>
+            <div class="wiring3d-table-scroll">
+              <table class="wiring3d-table">
+                <thead>
+                  <tr>
+                    <th>Tên dây / Màu dây</th>
+                    <th>Điểm nối chi tiết (Linh kiện ──► ESP32-S3)</th>
+                  </tr>
+                </thead>
+                <tbody id="wiring3dTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="diagram-box" style="display:flex;flex-direction:column;justify-content:space-between;margin:0;">
+            <img src="lumi-block-diagram.png" alt="Sơ đồ nguyên lý luồng tín hiệu LUMI Edge-Cloud" />
+            <div style="margin-top:12px;">
+              <p style="font-size:0.84rem;color:var(--text-muted);margin-bottom:10px;"><strong>Kiến trúc xử lý lai Biên – Đám mây (Edge–Cloud):</strong> Mạch ESP32-S3 nén luồng Opus thời gian thực, kết nối WebSocket với cụm ASR → LLM → TTS và Supabase Vector RAG.</p>
+              <div style="display:flex;flex-wrap:wrap;gap:8px;">
+                <span class="promo-tag" style="padding:5px 12px;">Audio In: 16 kHz I2S</span>
+                <span class="promo-tag" style="padding:5px 12px;">Audio Out: 24 kHz Class-D</span>
+                <span class="promo-tag" style="padding:5px 12px;">Total BOM: ~440.000đ</span>
+              </div>
             </div>
           </div>
         </div>
@@ -728,7 +782,8 @@ Mẹo chọn chế độ nạp:
     </div>
   </footer>
 
-  <script type="module" src="app.js?v=5"></script>
+  <script type="module" src="app.js?v=6"></script>
   <script type="module" src="vo-3d-viewer.js?v=2"></script>
+  <script type="module" src="wiring-3d-viewer.js?v=1"></script>
 </body>
 </html>
