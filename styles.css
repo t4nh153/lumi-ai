@@ -950,213 +950,158 @@ body {
   flex: 1;
 }
 
-/* TRÌNH XEM SƠ ĐỒ ĐẤU NỐI 3D TƯƠNG TÁC */
-.wiring3d-shell {
-  background: #ffffff;
-  border: 1px solid var(--border-soft);
-  border-radius: 22px;
-  overflow: hidden;
-  box-shadow: var(--shadow-soft);
-}
-
-.wiring3d-toolbar {
+/* TAB CHỌN ẢNH SƠ ĐỒ & LIGHTBOX PHÓNG TO SOI CHÂN */
+.wiring-mode-tabs {
   display: flex;
   flex-wrap: wrap;
-  justify-content: space-between;
-  align-items: center;
-  gap: 12px;
-  padding: 16px 20px;
-  background: #f8fafc;
-  border-bottom: 1px solid var(--border-soft);
-}
-
-.wiring3d-bar-group {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
   gap: 8px;
+  margin-bottom: 12px;
 }
 
-.wiring3d-bar-label {
-  font-size: 0.82rem;
-  font-weight: 800;
-  color: var(--lumi-navy);
-  margin-right: 4px;
-}
-
-.wiring3d-btn,
-.wiring3d-chip {
+.wiring-tab {
   border: 1px solid #cbd5e1;
-  background: #ffffff;
+  background: #f8fafc;
   color: #1e293b;
-  font-size: 0.82rem;
+  font-size: 0.8rem;
   font-weight: 700;
-  padding: 7px 13px;
+  padding: 6px 12px;
   border-radius: 999px;
   cursor: pointer;
-  transition: all 0.16s ease;
+  transition: all 0.15s ease;
 }
 
-.wiring3d-btn:hover,
-.wiring3d-chip:hover {
+.wiring-tab:hover {
   border-color: #0284c7;
   color: #0284c7;
 }
 
-.wiring3d-btn.active {
+.wiring-tab.active {
   background: var(--lumi-navy);
   border-color: var(--lumi-navy);
   color: #ffffff;
-  box-shadow: 0 4px 12px rgba(8, 20, 44, 0.2);
 }
 
-.wiring3d-chip.active {
-  background: #0284c7;
-  border-color: #0284c7;
-  color: #ffffff;
-}
-
-.wiring3d-mode-hint {
-  padding: 10px 20px;
-  background: #eff6ff;
-  border-bottom: 1px solid #dbeafe;
-  color: #1e3a8a;
-  font-size: 0.85rem;
-  font-weight: 600;
-}
-
-.wiring3d-stage-wrap {
+.zoomable-img-wrap {
   position: relative;
-  width: 100%;
-  background: #0b1220;
-}
-
-.wiring3d-stage {
-  width: 100%;
-  height: 540px;
-  cursor: grab;
-  touch-action: none;
-}
-
-.wiring3d-stage:active {
-  cursor: grabbing;
-}
-
-.wiring3d-float-tools {
-  position: absolute;
-  top: 14px;
-  right: 14px;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-  z-index: 10;
-  justify-content: flex-end;
-}
-
-.wiring3d-icon-btn {
-  background: rgba(15, 23, 42, 0.86);
-  color: #e2e8f0;
-  border: 1px solid rgba(148, 163, 184, 0.35);
-  border-radius: 10px;
-  padding: 6px 11px;
-  font-size: 0.78rem;
-  font-weight: 700;
-  cursor: pointer;
-  backdrop-filter: blur(6px);
-  transition: all 0.15s ease;
-}
-
-.wiring3d-icon-btn:hover,
-.wiring3d-icon-btn.active {
-  background: #0284c7;
-  border-color: #38bdf8;
-  color: #ffffff;
-}
-
-.wiring3d-inspector {
-  position: absolute;
-  left: 14px;
-  right: 14px;
-  bottom: 14px;
-  background: rgba(15, 23, 42, 0.9);
-  border: 1px solid rgba(56, 189, 248, 0.45);
+  cursor: zoom-in;
   border-radius: 12px;
-  padding: 10px 14px;
-  color: #f8fafc;
-  font-size: 0.85rem;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  align-items: center;
-  backdrop-filter: blur(8px);
+  overflow: hidden;
+  border: 1px solid #e2e8f0;
+}
+
+.zoomable-img-wrap img {
+  display: block;
+  width: 100%;
+  height: auto;
+  transition: transform 0.2s ease;
+}
+
+.zoomable-img-wrap:hover img {
+  transform: scale(1.015);
+}
+
+.zoom-badge {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  background: rgba(8, 20, 44, 0.85);
+  color: #facc15;
+  font-size: 0.76rem;
+  font-weight: 700;
+  padding: 5px 11px;
+  border-radius: 999px;
   pointer-events: none;
 }
 
-.wiring3d-inspector strong {
+.img-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: rgba(6, 12, 24, 0.94);
+  display: flex;
+  flex-direction: column;
+  backdrop-filter: blur(6px);
+}
+
+.img-lightbox[hidden] {
+  display: none;
+}
+
+.img-lightbox-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 12px 18px;
+  background: rgba(15, 23, 42, 0.95);
+  border-bottom: 1px solid rgba(148, 163, 184, 0.25);
+  color: #f8fafc;
+}
+
+.img-lightbox-caption {
+  font-size: 0.92rem;
+  font-weight: 700;
   color: #facc15;
 }
 
-.wiring3d-bottom-grid {
-  display: grid;
-  grid-template-columns: 1.25fr 1fr;
-  gap: 18px;
-  padding: 18px 20px 20px;
-  background: #f8fafc;
-  border-top: 1px solid var(--border-soft);
-}
-
-.wiring3d-table-card {
-  background: #ffffff;
-  border: 1px solid var(--border-soft);
-  border-radius: 14px;
-  padding: 14px 16px;
+.img-lightbox-controls {
   display: flex;
-  flex-direction: column;
+  gap: 8px;
+  flex-wrap: wrap;
 }
 
-.wiring3d-table-scroll {
-  max-height: 310px;
-  overflow-y: auto;
-  border: 1px solid #e2e8f0;
-  border-radius: 10px;
-}
-
-.wiring3d-table {
-  width: 100%;
-  border-collapse: collapse;
+.img-lightbox-controls button {
+  background: #1e293b;
+  color: #f8fafc;
+  border: 1px solid #475569;
+  border-radius: 8px;
+  padding: 6px 12px;
   font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
 }
 
-.wiring3d-table th {
-  position: sticky;
-  top: 0;
-  background: #f1f5f9;
-  color: var(--lumi-navy);
-  text-align: left;
-  padding: 8px 10px;
-  border-bottom: 1px solid #cbd5e1;
-  font-weight: 800;
+.img-lightbox-controls button:hover {
+  background: #0284c7;
+  border-color: #38bdf8;
 }
 
-.wiring3d-table td {
-  padding: 7px 10px;
-  border-bottom: 1px solid #f1f5f9;
-  color: #334155;
-  vertical-align: middle;
+.img-lightbox-controls .close-btn {
+  background: #dc2626;
+  border-color: #ef4444;
 }
 
-.wiring3d-table tr:hover td {
-  background: #f0f9ff;
+.img-lightbox-viewport {
+  flex: 1;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: grab;
+  user-select: none;
+  touch-action: none;
 }
 
-.wire-dot {
-  display: inline-block;
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-  margin-right: 7px;
-  vertical-align: middle;
-  border: 1px solid rgba(15, 23, 42, 0.25);
+.img-lightbox-viewport:active {
+  cursor: grabbing;
+}
+
+.img-lightbox-viewport img {
+  max-width: 92vw;
+  max-height: 82vh;
+  transform-origin: center center;
+  transition: transform 0.06s linear;
+  border-radius: 8px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.55);
+}
+
+.img-lightbox-hint {
+  text-align: center;
+  padding: 8px 14px;
+  font-size: 0.8rem;
+  color: #94a3b8;
+  background: rgba(15, 23, 42, 0.9);
 }
 
 .footer {
@@ -1168,11 +1113,8 @@ body {
 }
 
 @media (max-width: 960px) {
-  .hero-grid, .cards-3, .cards-2, .panel-grid, .gallery-grid, .steps-3, .spec-list, .stat-strip, .case3d-grid, .wiring3d-bottom-grid {
+  .hero-grid, .cards-3, .cards-2, .panel-grid, .gallery-grid, .steps-3, .spec-list, .stat-strip, .case3d-grid {
     grid-template-columns: 1fr;
-  }
-  .wiring3d-stage {
-    height: 410px;
   }
   .case3d-controls {
     border-left: none;

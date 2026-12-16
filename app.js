@@ -335,3 +335,115 @@ window.copyLumiPrompt = async function () {
   msgEl.style.color = "#059669";
   msgEl.textContent = "📋 Đã copy System Prompt chuẩn Gia sư LUMI (< 2000 ký tự)!";
 };
+
+// 4. CHUYỂN ẢNH SƠ ĐỒ CÓ PIN / KHÔNG PIN & LIGHTBOX PHÓNG TO SOI CHÂN
+let currentWiringImgMode = "battery";
+window.switchWiringImage = function (mode, btnEl) {
+  currentWiringImgMode = mode === "usb" ? "usb" : "battery";
+  document.querySelectorAll(".wiring-tab").forEach((b) => b.classList.remove("active"));
+  if (btnEl) btnEl.classList.add("active");
+
+  const img = document.getElementById("lumiWiringImg");
+  const cap = document.getElementById("lumiWiringCaption");
+  if (img) {
+    img.src = currentWiringImgMode === "usb" ? "lumi-wiring-usb.png?v=2" : "lumi-wiring.png?v=2";
+  }
+  if (cap) {
+    cap.innerHTML =
+      currentWiringImgMode === "usb"
+        ? "<strong>Hình 1.</strong> Sơ đồ đấu nối sắc nét <strong>Bản Không Pin</strong> (cắm trực tiếp cáp USB-C 5V–2A vào ESP32-S3, lược bỏ Pin LiPo, TP4056 &amp; Boost 5V)."
+        : "<strong>Hình 1.</strong> Sơ đồ đấu nối sắc nét <strong>Bản Có Pin</strong> (ESP32-S3 N16R8, Mic INMP441, MAX98357A, Loa hộp 8Ω–2W, TFT 1.54&Prime; ST7789, 3 phím cứng và Pin LiPo 3.7V + TP4056 + Boost 5V).";
+  }
+};
+
+window.openWiringLightbox = function () {
+  const src = currentWiringImgMode === "usb" ? "lumi-wiring-usb.png?v=2" : "lumi-wiring.png?v=2";
+  const title =
+    currentWiringImgMode === "usb"
+      ? "Sơ đồ đấu nối LUMI — Bản Không Pin (USB-C 5V)"
+      : "Sơ đồ đấu nối LUMI — Bản Có Pin (LiPo 3.7V 3000mAh + TP4056 + Boost 5V)";
+  window.openImageLightbox(src, title);
+};
+
+let lbScale = 1;
+let lbX = 0;
+let lbY = 0;
+let lbDrag = false;
+let lbStartX = 0;
+let lbStartY = 0;
+
+function applyLightboxTransform() {
+  const pic = document.getElementById("imgLightboxPic");
+  if (pic) pic.style.transform = `translate(${lbX}px, ${lbY}px) scale(${lbScale})`;
+}
+
+window.openImageLightbox = function (src, caption) {
+  const lb = document.getElementById("imgLightbox");
+  const pic = document.getElementById("imgLightboxPic");
+  const cap = document.getElementById("imgLightboxCaption");
+  if (!lb || !pic) return;
+  pic.src = src;
+  if (cap) cap.textContent = caption || "Phóng to sơ đồ";
+  lbScale = 1;
+  lbX = 0;
+  lbY = 0;
+  applyLightboxTransform();
+  lb.hidden = false;
+  document.body.style.overflow = "hidden";
+};
+
+window.closeImageLightbox = function () {
+  const lb = document.getElementById("imgLightbox");
+  if (lb) lb.hidden = true;
+  document.body.style.overflow = "";
+};
+
+window.zoomLightbox = function (delta) {
+  lbScale = Math.min(4, Math.max(0.7, +(lbScale + delta).toFixed(2)));
+  if (lbScale <= 1) {
+    lbX = 0;
+    lbY = 0;
+  }
+  applyLightboxTransform();
+};
+
+window.resetLightboxZoom = function () {
+  lbScale = 1;
+  lbX = 0;
+  lbY = 0;
+  applyLightboxTransform();
+};
+
+const lbViewport = document.getElementById("imgLightboxViewport");
+if (lbViewport) {
+  lbViewport.addEventListener(
+    "wheel",
+    (e) => {
+      e.preventDefault();
+      window.zoomLightbox(e.deltaY < 0 ? 0.25 : -0.25);
+    },
+    { passive: false }
+  );
+  lbViewport.addEventListener("pointerdown", (e) => {
+    if (e.target === lbViewport && lbScale <= 1) {
+      window.closeImageLightbox();
+      return;
+    }
+    lbDrag = true;
+    lbStartX = e.clientX - lbX;
+    lbStartY = e.clientY - lbY;
+  });
+  window.addEventListener("pointermove", (e) => {
+    if (!lbDrag) return;
+    lbX = e.clientX - lbStartX;
+    lbY = e.clientY - lbStartY;
+    applyLightboxTransform();
+  });
+  window.addEventListener("pointerup", () => {
+    lbDrag = false;
+  });
+}
+
+window.addEventListener("keydown", (e) => {
+  if (e.key === "Escape") window.closeImageLightbox();
+});
